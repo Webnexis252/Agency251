@@ -8,8 +8,58 @@ import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Using existing project images to show "Studio Vibe"
 import { PROJECTS } from '@/data/projects';
+
+const SERVICES = [
+    {
+        num: '01',
+        label: 'UI / UX Design',
+        title: 'Intuitive by Design',
+        desc: 'We craft pixel-perfect interfaces and seamless user journeys that convert visitors into loyal customers. Every interaction is mapped, prototyped, and refined to deliver an experience that feels effortless and premium.',
+    },
+    {
+        num: '02',
+        label: 'Web Development',
+        title: 'Code That Performs',
+        desc: 'From lightning-fast landing pages to complex web applications — we build responsive, SEO-optimized websites using modern frameworks like Next.js, React, and custom-coded solutions that load instantly and scale infinitely.',
+    },
+    {
+        num: '03',
+        label: 'Android App Development',
+        title: 'Built for the Ecosystem',
+        desc: 'Native and cross-platform Android applications engineered for performance, reliability, and stunning visuals. We leverage Kotlin, React Native, and Flutter to deliver apps that feel right at home on every device.',
+    },
+    {
+        num: '04',
+        label: 'iOS App Development',
+        title: 'Elegance Meets Engineering',
+        desc: 'We design and develop iOS applications that match Apple\'s exacting standards. From sleek animations to seamless Apple Pay integrations, every detail is polished to create an experience worthy of the App Store spotlight.',
+    },
+    {
+        num: '05',
+        label: 'Debugging / Management',
+        title: 'Zero Downtime Promise',
+        desc: 'Already have a product that needs fixing or ongoing support? We diagnose performance bottlenecks, squash critical bugs, and provide continuous maintenance so your digital products stay fast, stable, and secure.',
+    },
+    {
+        num: '06',
+        label: 'SEO',
+        title: 'Dominate the Rankings',
+        desc: 'We implement technical SEO, on-page optimization, and content strategies that drive organic traffic. From site-speed audits to schema markup and keyword architecture — we make sure your brand gets found first.',
+    },
+    {
+        num: '07',
+        label: 'Branding',
+        title: 'Identity That Resonates',
+        desc: 'Logos, color systems, typography, brand guidelines — we build cohesive visual identities that tell your story at a glance. Our branding work creates instant recognition and emotional connection with your audience.',
+    },
+    {
+        num: '08',
+        label: 'Social Media Marketing',
+        title: 'Attention at Scale',
+        desc: 'Strategic content creation, campaign management, and growth tactics across Instagram, LinkedIn, Twitter, and beyond. We turn your social presence into a revenue-driving machine with data-backed creative strategies.',
+    },
+];
 
 export default function MethodJourney() {
     const containerRef = useRef(null);
@@ -53,7 +103,7 @@ export default function MethodJourney() {
             '-=1.2'
         );
 
-        // 3. Process Steps Scroll Animation
+        // 3. Service Steps Scroll Animation
         const steps = gsap.utils.toArray('.process-step');
         steps.forEach((step) => {
             gsap.fromTo(
@@ -67,18 +117,17 @@ export default function MethodJourney() {
                         trigger: step,
                         start: 'top 60%',
                         end: 'top 30%',
-                        scrub: true, // Smooth scrub as user scrolls
+                        scrub: true,
                     },
                 }
             );
         });
 
-        // 4. Horizontal Image Marquee (Studio Vibe)
+        // 4. Horizontal Image Marquee
         const marqueeContainer = document.querySelector('.marquee-container');
         const marqueeInner = document.querySelector('.marquee-inner');
 
         if (marqueeContainer && marqueeInner) {
-            // How far we need to scroll to see the whole strip
             const scrollDistance = marqueeInner.scrollWidth - window.innerWidth;
 
             gsap.to(marqueeInner, {
@@ -87,9 +136,9 @@ export default function MethodJourney() {
                 scrollTrigger: {
                     trigger: marqueeContainer,
                     start: 'top top',
-                    end: `+=${scrollDistance}`, // Pin duration 
+                    end: `+=${scrollDistance}`,
                     pin: true,
-                    scrub: 1, // Smooth scrub
+                    scrub: 1,
                 }
             });
         }
@@ -110,21 +159,21 @@ export default function MethodJourney() {
                         ref={heroTitleRef}
                         className="text-[14vw] md:text-[12vw] font-bold leading-[0.85] tracking-tighter uppercase m-0 opacity-90 text-center md:text-left will-change-transform"
                     >
-                        Our<br />Approach
+                        Our<br />Services
                     </h1>
 
-                    <div className="mt-16 md:mt-24 max-w-2xl text-lg md:text-2xl font-light leading-relaxed opactiy-80">
+                    <div className="mt-16 md:mt-24 max-w-2xl text-lg md:text-2xl font-light leading-relaxed opacity-80">
                         <p className="hero-subtext mb-6">
-                            We believe that truly excellent digital experiences live at the intersection of stunning aesthetics and flawless engineering.
+                            From concept to launch and beyond — we offer a full spectrum of digital services engineered to elevate your brand and accelerate growth.
                         </p>
                         <p className="hero-subtext">
-                            At Webnexis, our method is rooted in collaboration, precision, and an unyielding commitment to the $50,000 standard.
+                            At Webnexis, every service is delivered with the same obsessive attention to detail, whether it&apos;s a single landing page or a complete digital transformation.
                         </p>
                     </div>
                 </div>
             </div>
 
-            {/* STICKY PROCESS SECTION */}
+            {/* STICKY SERVICES SECTION */}
             <div className="relative w-full bg-black text-white px-6 md:px-12 py-32">
                 <div className="container mx-auto flex flex-col md:flex-row gap-20">
 
@@ -132,67 +181,29 @@ export default function MethodJourney() {
                     <div className="w-full md:w-1/3">
                         <div className="sticky top-40">
                             <h2 className="text-5xl md:text-7xl font-bold uppercase tracking-tighter leading-none mb-6">
-                                The<br />Method
+                                What We<br />Do
                             </h2>
                             <p className="text-white/50 text-sm tracking-widest uppercase mb-12">
-                                4 Phases to Excellence
+                                8 Core Services
                             </p>
                         </div>
                     </div>
 
-                    {/* Right Side: Scrollable Steps */}
+                    {/* Right Side: Scrollable Service Cards */}
                     <div className="w-full md:w-2/3 flex flex-col gap-40 pb-40">
-                        {/* Step 1 */}
-                        <div className="process-step">
-                            <div className="text-[11px] uppercase tracking-[0.2em] font-bold opacity-50 mb-6">
-                                01 — Discovery
+                        {SERVICES.map((service) => (
+                            <div key={service.num} className="process-step">
+                                <div className="text-[11px] uppercase tracking-[0.2em] font-bold opacity-50 mb-6">
+                                    {service.num} — {service.label}
+                                </div>
+                                <h3 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-8 leading-none">
+                                    {service.title}
+                                </h3>
+                                <p className="text-lg md:text-xl font-light leading-relaxed text-white/80 max-w-xl">
+                                    {service.desc}
+                                </p>
                             </div>
-                            <h3 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-8 leading-none">
-                                Excavating the Core
-                            </h3>
-                            <p className="text-lg md:text-xl font-light leading-relaxed text-white/80 max-w-xl">
-                                We begin by immersing ourselves in your brand\brand'sapos;s ecosystem. We analyze your market position, identify the friction points, and uncover the latent potential that will fuel the entire creative process.
-                            </p>
-                        </div>
-
-                        {/* Step 2 */}
-                        <div className="process-step">
-                            <div className="text-[11px] uppercase tracking-[0.2em] font-bold opacity-50 mb-6">
-                                02 — Strategy
-                            </div>
-                            <h3 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-8 leading-none">
-                                Architecting the Blueprint
-                            </h3>
-                            <p className="text-lg md:text-xl font-light leading-relaxed text-white/80 max-w-xl">
-                                Insights are transformed into an actionable roadmap. We define the brand narrative, establish technical requirements, and plot a flawless user journey designed for maximum conversion and emotional resonance.
-                            </p>
-                        </div>
-
-                        {/* Step 3 */}
-                        <div className="process-step">
-                            <div className="text-[11px] uppercase tracking-[0.2em] font-bold opacity-50 mb-6">
-                                03 — Design
-                            </div>
-                            <h3 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-8 leading-none">
-                                Visualizing the Future
-                            </h3>
-                            <p className="text-lg md:text-xl font-light leading-relaxed text-white/80 max-w-xl">
-                                Where aesthetics meet intent. Our designers craft a bespoke, premium visual identity. From micro-typography to striking WebGL concepts, every pixel is engineered to command attention and exude luxury.
-                            </p>
-                        </div>
-
-                        {/* Step 4 */}
-                        <div className="process-step">
-                            <div className="text-[11px] uppercase tracking-[0.2em] font-bold opacity-50 mb-6">
-                                04 — Engineering
-                            </div>
-                            <h3 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-8 leading-none">
-                                Breathing Life Into Logic
-                            </h3>
-                            <p className="text-lg md:text-xl font-light leading-relaxed text-white/80 max-w-xl">
-                                The design is meticulously translated into code. We leverage modern frameworks, GSAP animations, and custom shaders to build a lightning-fast, highly interactive platform that responds organically to the user.
-                            </p>
-                        </div>
+                        ))}
                     </div>
 
                 </div>
@@ -201,37 +212,58 @@ export default function MethodJourney() {
             {/* HORIZONTAL MARQUEE SECTION */}
             <div className="marquee-container w-full h-screen bg-black overflow-hidden flex items-center relative">
 
-                {/* Optional overlay text */}
+                {/* Overlay text */}
                 <div className="absolute inset-0 z-10 flex flex-col justify-center items-center pointer-events-none mix-blend-difference">
                     <h2 className="text-[10vw] font-bold uppercase tracking-tighter leading-none text-white whitespace-nowrap">
-                        The Studio Vibe
+                        Our Work Speaks
                     </h2>
                 </div>
 
                 <div className="marquee-inner flex gap-10 px-10 h-[60vh] md:h-[70vh]">
                     {PROJECTS.map((project, i) => (
                         <div key={project.id} className="relative w-[70vw] md:w-[40vw] h-full flex-shrink-0">
-                            <Image
-                                src={project.image}
-                                alt={`Studio Vibe ${i + 1}`}
-                                fill
-                                className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                                sizes="(max-width: 768px) 70vw, 40vw"
-                                unoptimized
-                            />
+                            {project.video ? (
+                                <video
+                                    src={project.video}
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                                />
+                            ) : (
+                                <Image
+                                    src={project.image}
+                                    alt={`Project ${i + 1}`}
+                                    fill
+                                    className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                                    sizes="(max-width: 768px) 70vw, 40vw"
+                                    unoptimized
+                                />
+                            )}
                         </div>
                     ))}
-                    {/* Add a few more clones for extra length if needed */}
                     {PROJECTS.slice(0, 3).map((project, i) => (
                         <div key={`clone-${i}`} className="relative w-[70vw] md:w-[40vw] h-full flex-shrink-0">
-                            <Image
-                                src={project.image}
-                                alt={`Studio Vibe Clone`}
-                                fill
-                                className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                                sizes="(max-width: 768px) 70vw, 40vw"
-                                unoptimized
-                            />
+                            {project.video ? (
+                                <video
+                                    src={project.video}
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                                />
+                            ) : (
+                                <Image
+                                    src={project.image}
+                                    alt={`Project Clone`}
+                                    fill
+                                    className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                                    sizes="(max-width: 768px) 70vw, 40vw"
+                                    unoptimized
+                                />
+                            )}
                         </div>
                     ))}
                 </div>

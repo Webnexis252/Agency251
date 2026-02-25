@@ -3,8 +3,8 @@ import Footer from '@/components/Footer';
 import MethodJourney from '@/components/MethodJourney/MethodJourney';
 
 export const metadata = {
-    title: 'Method | Webnexis',
-    description: 'Our approach to building premium digital experiences.',
+    title: 'Services | Webnexis',
+    description: 'Full-spectrum digital services — UI/UX, Web Dev, App Dev, SEO, Branding & more.',
 };
 
 export default function MethodPage() {

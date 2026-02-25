@@ -7,13 +7,13 @@ import gsap from 'gsap';
 
 const NAV_LINKS = [
     { href: '/work', label: 'WORK' },
-    { href: '/method', label: 'METHOD' },
+    { href: '/method', label: 'SERVICES' },
     { href: '/about', label: 'ABOUT' },
     { href: '/contact', label: 'CONTACT' },
 ];
 
 export default function Header() {
-    const [timeES, setTimeES] = useState('');
+    const [timeIN, setTimeIN] = useState('');
     const [timeUS, setTimeUS] = useState('');
     const [menuOpen, setMenuOpen] = useState(false);
     const pathname = usePathname();
@@ -21,9 +21,9 @@ export default function Header() {
     useEffect(() => {
         const updateTime = () => {
             const now = new Date();
-            const esOptions = { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: true };
-            let esStr = now.toLocaleTimeString('en-US', esOptions).replace(/^0/, '');
-            setTimeES(esStr);
+            const inOptions = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true };
+            let inStr = now.toLocaleTimeString('en-US', inOptions).replace(/^0/, '');
+            setTimeIN(inStr);
             const usOptions = { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: true };
             let usStr = now.toLocaleTimeString('en-US', usOptions).replace(/^0/, '');
             setTimeUS(usStr);
@@ -46,12 +46,12 @@ export default function Header() {
     // Close menu on route change
     useEffect(() => { setMenuOpen(false); }, [pathname]);
 
-    const displayES = timeES || '12:00 PM';
+    const displayIN = timeIN || '10:30 PM';
     const displayUS = timeUS || '06:00 AM';
 
     return (
         <>
-            <header className="fixed top-0 left-0 w-full px-6 md:px-12 py-6 md:py-8 z-50 pointer-events-none uppercase font-bold tracking-[0.12em] text-[10px] flex justify-between items-start">
+            <header className="fixed top-0 left-0 w-full px-6 md:px-12 py-6 md:py-8 z-50 pointer-events-none uppercase font-bold tracking-[0.15em] text-[11px] md:text-[12px] flex justify-between items-start">
 
                 {/* Left: Time + Logo (desktop) / Logo only (mobile) */}
                 <div className="flex pointer-events-auto mix-blend-difference text-white">
@@ -59,7 +59,7 @@ export default function Header() {
                     <div className="hidden md:flex w-40 flex-col gap-1 items-start">
                         <div className="flex items-center gap-3">
                             <div className="w-1.5 h-1.5 bg-[#d39a6e] rounded-full animate-pulse shadow-[0_0_8px_rgba(211,154,110,0.8)]" />
-                            <span style={{ opacity: timeES ? 1 : 0 }}>ES {displayES}</span>
+                            <span style={{ opacity: timeIN ? 1 : 0 }}>IN {displayIN}</span>
                         </div>
                         <div className="flex items-center gap-3 opacity-50">
                             <div className="w-1.5 h-1.5 rounded-full invisible" />
@@ -68,7 +68,7 @@ export default function Header() {
                     </div>
 
                     {/* Logo */}
-                    <Link href="/" className="hover:opacity-50 transition-opacity whitespace-nowrap">
+                    <Link href="/" className="hover:opacity-50 transition-opacity whitespace-nowrap md:ml-20">
                         WEBNEXIS&reg;
                     </Link>
                 </div>

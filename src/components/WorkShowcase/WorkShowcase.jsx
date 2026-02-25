@@ -206,17 +206,28 @@ export default function WorkShowcase() {
                                 </div>
                             </div>
 
-                            {/* Image Parallax Container */}
+                            {/* Image/Video Parallax Container */}
                             <div className="w-7/12 md:w-7/12 lg:w-2/3 project-image-container relative h-[30vw] md:h-[70vh] overflow-hidden cursor-none">
                                 <div className="absolute inset-0 -top-[15%] -bottom-[15%] w-full h-[130%]">
-                                    <Image
-                                        src={project.image}
-                                        alt={project.title}
-                                        fill
-                                        className="project-image object-cover transition-transform duration-1000 group-hover:scale-105"
-                                        sizes="(max-width: 768px) 100vw, 66vw"
-                                        unoptimized
-                                    />
+                                    {project.video ? (
+                                        <video
+                                            src={project.video}
+                                            autoPlay
+                                            loop
+                                            muted
+                                            playsInline
+                                            className="project-image w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                                        />
+                                    ) : (
+                                        <Image
+                                            src={project.image}
+                                            alt={project.title}
+                                            fill
+                                            className="project-image object-cover transition-transform duration-1000 group-hover:scale-105"
+                                            sizes="(max-width: 768px) 100vw, 66vw"
+                                            unoptimized
+                                        />
+                                    )}
                                     <div className="absolute inset-0 bg-black/30 transition-opacity duration-500 group-hover:opacity-10 pointer-events-none" />
                                 </div>
                             </div>
