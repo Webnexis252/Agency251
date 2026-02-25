@@ -40,7 +40,7 @@ export default function Header() {
             <div className="flex w-[45%] md:w-[40%]">
 
                 {/* Time Display */}
-                <div className="w-[45%] flex flex-col gap-1 items-start">
+                <div className="hidden md:flex w-[45%] flex-col gap-1 items-start">
                     <div className="flex items-center gap-3">
                         <div className="w-1.5 h-1.5 bg-[#d39a6e] rounded-full animate-pulse shadow-[0_0_8px_rgba(211,154,110,0.8)]"></div>
                         <span className="whitespace-nowrap opacity-90 transition-opacity duration-300 pointer-events-auto" style={{ opacity: timeES ? 1 : 0 }}>
@@ -57,7 +57,7 @@ export default function Header() {
                 </div>
 
                 {/* Logo text */}
-                <div className="w-[55%] pointer-events-auto">
+                <div className="w-full md:w-[55%] pointer-events-auto">
                     <Link href="/" className="hover:opacity-50 transition-opacity block whitespace-nowrap">
                         WEBNEXIS&reg;
                     </Link>

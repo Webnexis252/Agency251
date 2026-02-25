@@ -27,12 +27,12 @@ const CARDS = [
   { src: PROJECTS[1].image, w: 320, h: 210, fx: -10, fy: 40, rot: 12, from: 'left', delay: 0.15, z: 2 },
   { src: PROJECTS[2].image, w: 400, h: 260, fx: 50, fy: -20, rot: -8, from: 'bottom', delay: 0.30, z: 3 },
   { src: PROJECTS[3].image, w: 340, h: 230, fx: -60, fy: 60, rot: 18, from: 'left', delay: 0.45, z: 4 },
-] as const
+]
 
 export default function CtaSection() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
-  const tl = useRef<gsap.core.Timeline | null>(null)
+  const sectionRef = useRef(null)
+  const cardRefs = useRef([])
+  const tl = useRef(null)
 
   // Initialize cards off-screen
   useEffect(() => {
@@ -84,9 +84,9 @@ export default function CtaSection() {
     gsap.killTweensOf(cardRefs.current)
 
     gsap.to(cardRefs.current.filter(Boolean), {
-      x: (i: number) => window.innerWidth * 0.85 + i * 30,
-      y: (i: number) => -80 + i * 25,
-      rotation: (i: number) => CARDS[i]?.rot + 18 ?? 18,
+      x: (i) => window.innerWidth * 0.85 + i * 30,
+      y: (i) => -80 + i * 25,
+      rotation: (i) => CARDS[i]?.rot + 18,
       opacity: 0,
       duration: 0.62,
       stagger: 0.04,
@@ -141,15 +141,27 @@ export default function CtaSection() {
 
       {/* ── Footer bar — email + socials ─────────────────────── */}
       <FooterBar>
-        <EmailCta href="mailto:hello@webnexis.agency">
-          HELLO @WEBNEXIS.AGENCY
-          <span className="arrow">→</span>
-        </EmailCta>
-        <SocialLinks>
-          <a href="#">IG</a>
-          <a href="#">BE</a>
-          <a href="#">IN</a>
-        </SocialLinks>
+        {/* Email CTA block */}
+        <div className="email-block">
+          <EmailCta href="mailto:hello@webnexis.agency">
+            HELLO
+            <span className="arrow">→</span>
+          </EmailCta>
+          <EmailCta href="mailto:hello@webnexis.agency" className="email-address">
+            @WEBNEXIS.AGENCY
+          </EmailCta>
+        </div>
+
+        {/* Bottom row: Privacy & Socials */}
+        <div className="bottom-row">
+          <a href="#" className="privacy-link">PRIVACY AND COOKIES</a>
+          <SocialLinks>
+            <a href="#">IG</a>
+            <a href="#">BE</a>
+            <a href="#">IN</a>
+            <a href="#">DB</a>
+          </SocialLinks>
+        </div>
       </FooterBar>
 
     </Section>

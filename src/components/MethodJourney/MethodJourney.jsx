@@ -151,7 +151,7 @@ export default function MethodJourney() {
                                 Excavating the Core
                             </h3>
                             <p className="text-lg md:text-xl font-light leading-relaxed text-white/80 max-w-xl">
-                                We begin by immersing ourselves in your brand's ecosystem. We analyze your market position, identify the friction points, and uncover the latent potential that will fuel the entire creative process.
+                                We begin by immersing ourselves in your brand\brand'sapos;s ecosystem. We analyze your market position, identify the friction points, and uncover the latent potential that will fuel the entire creative process.
                             </p>
                         </div>
 

@@ -182,13 +182,13 @@ export default function WorkShowcase() {
                     return (
                         <div
                             key={project.id}
-                            className={`project-item relative w-full flex flex-col md:flex-row group items-center ${isEven ? '' : 'md:flex-row-reverse'
+                            className={`project-item relative w-full flex flex-row group items-center ${isEven ? '' : 'flex-row-reverse'
                                 }`}
                             onMouseEnter={() => setIsHoveringProject(true)}
                             onMouseLeave={() => setIsHoveringProject(false)}
                         >
                             {/* Info Column */}
-                            <div className={`w-full md:w-5/12 lg:w-1/3 flex flex-col justify-end mb-8 md:mb-0 z-10 pointer-events-none pb-4 ${isEven ? 'md:pr-12 lg:pr-20' : 'md:pl-12 lg:pl-20'
+                            <div className={`w-1/2 md:w-5/12 lg:w-1/3 flex flex-col justify-end z-10 pointer-events-none pb-4 ${isEven ? 'pr-6 md:pr-12 lg:pr-20' : 'pl-6 md:pl-12 lg:pl-20'
                                 }`}>
                                 <div className="project-index text-[11px] uppercase tracking-[0.2em] font-bold opacity-50 mb-8">
                                     {(i + 1).toString().padStart(2, '0')}
@@ -209,7 +209,7 @@ export default function WorkShowcase() {
                             </div>
 
                             {/* Image Parallax Container */}
-                            <div className="w-full md:w-7/12 lg:w-2/3 project-image-container relative h-[50vh] md:h-[70vh] overflow-hidden cursor-none">
+                            <div className="w-1/2 md:w-7/12 lg:w-2/3 project-image-container relative h-[30vh] md:h-[70vh] overflow-hidden cursor-none">
                                 <div className="absolute inset-0 -top-[15%] -bottom-[15%] w-full h-[130%]">
                                     <Image
                                         src={project.image}

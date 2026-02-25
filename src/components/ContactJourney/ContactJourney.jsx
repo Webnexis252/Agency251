@@ -171,7 +171,7 @@ export default function ContactJourney() {
                         ref={heroTitleRef}
                         className="text-[14vw] md:text-[10vw] font-bold leading-[0.85] tracking-tighter uppercase m-0 opacity-90 mb-16 will-change-transform"
                     >
-                        Let's<br />Talk
+                        Let\Let'sapos;s<br />Talk
                     </h1>
 
                     <div ref={infoBlocksRef} className="flex flex-col gap-12 mt-auto">
