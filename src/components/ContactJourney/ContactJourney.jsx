@@ -23,17 +23,35 @@ export default function ContactJourney() {
         budget: '',
         message: ''
     });
+    const [formStatus, setFormStatus] = useState('idle'); // idle | loading | success | error
+    const [errorMsg, setErrorMsg] = useState('');
 
     const handleChange = (e) => {
         setFormState({ ...formState, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Placeholder for actual submission logic
-        console.log('Form Submitted:', formState);
-        alert('Thank you for reaching out. We will be in touch shortly.');
-        setFormState({ name: '', email: '', company: '', budget: '', message: '' });
+        setFormStatus('loading');
+        setErrorMsg('');
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formState),
+            });
+            const data = await res.json();
+            if (res.ok) {
+                setFormStatus('success');
+                setFormState({ name: '', email: '', company: '', budget: '', message: '' });
+            } else {
+                setFormStatus('error');
+                setErrorMsg(data.error || 'Something went wrong. Please try again.');
+            }
+        } catch (err) {
+            setFormStatus('error');
+            setErrorMsg('Network error. Please try again.');
+        }
     };
 
     useEffect(() => {
@@ -171,7 +189,7 @@ export default function ContactJourney() {
                         ref={heroTitleRef}
                         className="text-[14vw] md:text-[10vw] font-bold leading-[0.85] tracking-tighter uppercase m-0 opacity-90 mb-16 will-change-transform"
                     >
-                        Let\Let'sapos;s<br />Talk
+                        LET'S TALK
                     </h1>
 
                     <div ref={infoBlocksRef} className="flex flex-col gap-12 mt-auto">
@@ -188,20 +206,28 @@ export default function ContactJourney() {
                         <div className="flex flex-col gap-2">
                             <div className="text-[11px] uppercase tracking-[0.2em] font-bold opacity-50 mb-2">Direct</div>
                             <a
-                                href="mailto:hello@webnexis.agency"
+                                href="mailto:webnexisbuilds@gmail.com"
                                 className="magnetic text-xl md:text-2xl font-bold uppercase tracking-tighter hover:text-white/50 transition-colors w-fit inline-block"
                                 onMouseEnter={() => setCursorState('hover')}
                                 onMouseLeave={() => setCursorState('default')}
                             >
-                                hello@webnexis.agency
+                                webnexisbuilds@gmail.com
                             </a>
                             <a
-                                href="tel:+971501234567"
+                                href="tel:+917761865075"
                                 className="magnetic text-xl md:text-2xl font-bold uppercase tracking-tighter hover:text-white/50 transition-colors w-fit inline-block"
                                 onMouseEnter={() => setCursorState('hover')}
                                 onMouseLeave={() => setCursorState('default')}
                             >
-                                +971 50 123 4567
+                                +91 77618 65075
+                            </a>
+                            <a
+                                href="tel:+919560967377"
+                                className="magnetic text-xl md:text-2xl font-bold uppercase tracking-tighter hover:text-white/50 transition-colors w-fit inline-block"
+                                onMouseEnter={() => setCursorState('hover')}
+                                onMouseLeave={() => setCursorState('default')}
+                            >
+                                +91 95609 67377
                             </a>
                         </div>
 
@@ -349,20 +375,28 @@ export default function ContactJourney() {
 
                         {/* Submit Button */}
                         <div className="magnetic inline-block w-fit">
-                            <button
-                                type="submit"
-                                onMouseEnter={() => setCursorState('hover')}
-                                onMouseLeave={() => setCursorState('default')}
-                                className="mt-8 group relative flex items-center gap-4 w-fit overflow-hidden cursor-none"
-                            >
-                                <span className="text-sm uppercase tracking-[0.2em] font-bold z-10 transition-transform duration-500 group-hover:-translate-x-2">
-                                    Send Inquiry
-                                </span>
-                                <div className="w-12 h-[1px] bg-white transition-all duration-500 group-hover:w-24 group-hover:-translate-x-2"></div>
-
-                                {/* Hover overlay for button */}
-                                <div className="absolute inset-0 bg-white scale-x-0 origin-left transition-transform duration-500 ease-out group-hover:scale-x-100 z-0 opacity-10 blur-md"></div>
-                            </button>
+                            {formStatus === 'success' ? (
+                                <div className="text-white/70 text-sm uppercase tracking-widest font-bold mt-8">
+                                    ✓ Inquiry sent! We&apos;ll be in touch shortly.
+                                </div>
+                            ) : (
+                                <button
+                                    type="submit"
+                                    disabled={formStatus === 'loading'}
+                                    onMouseEnter={() => setCursorState('hover')}
+                                    onMouseLeave={() => setCursorState('default')}
+                                    className="mt-8 group relative flex items-center gap-4 w-fit overflow-hidden cursor-none disabled:opacity-50"
+                                >
+                                    <span className="text-sm uppercase tracking-[0.2em] font-bold z-10 transition-transform duration-500 group-hover:-translate-x-2">
+                                        {formStatus === 'loading' ? 'Sending...' : 'Send Inquiry'}
+                                    </span>
+                                    <div className="w-12 h-[1px] bg-white transition-all duration-500 group-hover:w-24 group-hover:-translate-x-2"></div>
+                                    <div className="absolute inset-0 bg-white scale-x-0 origin-left transition-transform duration-500 ease-out group-hover:scale-x-100 z-0 opacity-10 blur-md"></div>
+                                </button>
+                            )}
+                            {formStatus === 'error' && (
+                                <p className="text-red-400 text-xs mt-3 uppercase tracking-widest">{errorMsg}</p>
+                            )}
                         </div>
 
                     </form>

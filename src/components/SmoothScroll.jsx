@@ -48,7 +48,7 @@ export default function SmoothScroll({ children }) {
     return () => {
       lenis.destroy();
     };
-  }, [setScrollProgress, setScrollVelocity]);
+  }, []);
 
   return (
     <div ref={wrapperRef} className="absolute inset-0 overflow-y-auto overflow-x-hidden no-scrollbar">

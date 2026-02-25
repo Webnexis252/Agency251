@@ -175,30 +175,28 @@ export default function WorkShowcase() {
             </div>
 
             {/* Projects List */}
-            <div ref={listRef} className="container mx-auto px-6 md:px-12 flex flex-col gap-32 md:gap-48 mt-24">
+            <div ref={listRef} className="container mx-auto px-4 md:px-12 flex flex-col gap-16 md:gap-48 mt-24">
                 {PROJECTS.map((project, i) => {
                     const isEven = i % 2 === 0;
 
                     return (
                         <div
                             key={project.id}
-                            className={`project-item relative w-full flex flex-row group items-center ${isEven ? '' : 'flex-row-reverse'
-                                }`}
+                            className={`project-item relative w-full flex flex-row group items-center ${isEven ? '' : 'flex-row-reverse'}`}
                             onMouseEnter={() => setIsHoveringProject(true)}
                             onMouseLeave={() => setIsHoveringProject(false)}
                         >
                             {/* Info Column */}
-                            <div className={`w-1/2 md:w-5/12 lg:w-1/3 flex flex-col justify-end z-10 pointer-events-none pb-4 ${isEven ? 'pr-6 md:pr-12 lg:pr-20' : 'pl-6 md:pl-12 lg:pl-20'
-                                }`}>
-                                <div className="project-index text-[11px] uppercase tracking-[0.2em] font-bold opacity-50 mb-8">
+                            <div className={`w-5/12 md:w-5/12 lg:w-1/3 flex flex-col justify-end z-10 pointer-events-none pb-2 md:pb-4 ${isEven ? 'pr-3 md:pr-12 lg:pr-20' : 'pl-3 md:pl-12 lg:pl-20'}`}>
+                                <div className="project-index text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold opacity-50 mb-3 md:mb-8">
                                     {(i + 1).toString().padStart(2, '0')}
                                 </div>
 
                                 <div>
-                                    <h2 className="project-title text-4xl md:text-[4vw] font-bold uppercase tracking-tighter mb-6 leading-none transition-colors group-hover:text-gray-300">
+                                    <h2 className="project-title text-[4vw] md:text-[4vw] font-bold uppercase tracking-tighter mb-2 md:mb-6 leading-none transition-colors group-hover:text-gray-300">
                                         {project.title}
                                     </h2>
-                                    <div className="project-tags flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.2em] opacity-70">
+                                    <div className="project-tags hidden md:flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.2em] opacity-70">
                                         {project.tags?.map((tag, idx) => (
                                             <span key={idx} className="border border-white/20 rounded-full px-4 py-1.5">
                                                 {tag}
@@ -209,7 +207,7 @@ export default function WorkShowcase() {
                             </div>
 
                             {/* Image Parallax Container */}
-                            <div className="w-1/2 md:w-7/12 lg:w-2/3 project-image-container relative h-[30vh] md:h-[70vh] overflow-hidden cursor-none">
+                            <div className="w-7/12 md:w-7/12 lg:w-2/3 project-image-container relative h-[30vw] md:h-[70vh] overflow-hidden cursor-none">
                                 <div className="absolute inset-0 -top-[15%] -bottom-[15%] w-full h-[130%]">
                                     <Image
                                         src={project.image}

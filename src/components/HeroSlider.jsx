@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import Image from 'next/image';
+import Link from 'next/link';
 import { PROJECTS } from '@/data/projects';
 
 export default function HeroSlider() {
@@ -159,34 +160,37 @@ export default function HeroSlider() {
             ))}
 
             {/* Info Overlay */}
-            <div className="absolute inset-0 z-10 pointer-events-none flex flex-col justify-end px-10 pb-10 text-white">
-                {/* Vertical Tags */}
-                <div className="absolute left-10 bottom-28 -rotate-90 origin-bottom-left text-[11px] uppercase tracking-[0.2em] whitespace-nowrap font-bold opacity-70">
+            <div className="absolute inset-0 z-10 pointer-events-none flex flex-col justify-end px-6 md:px-10 pb-8 md:pb-10 text-white">
+
+                {/* Tags — vertical on desktop, horizontal on mobile */}
+                <div className="hidden md:block absolute left-10 bottom-28 -rotate-90 origin-bottom-left text-[11px] uppercase tracking-[0.2em] whitespace-nowrap font-bold opacity-70">
                     {activeProject.tags?.join(', ')}
+                </div>
+                <div className="flex md:hidden gap-3 mb-4 text-[10px] uppercase tracking-widest font-bold opacity-70">
+                    {activeProject.tags?.map((tag, i) => (
+                        <span key={i}>{tag}</span>
+                    ))}
                 </div>
 
                 {/* Bottom Row */}
                 <div className="w-full flex justify-between items-end">
-                    <div className="flex gap-6 items-end">
+                    <div className="flex gap-4 items-end">
                         {/* Pagination */}
-                        <div className="text-[11px] uppercase tracking-[0.2em] mb-3 font-bold opacity-70">
+                        <div className="text-[11px] uppercase tracking-[0.2em] mb-2 md:mb-3 font-bold opacity-70">
                             {(activeIndex + 1).toString().padStart(2, '0')} / {totalSlides.toString().padStart(2, '0')}
                         </div>
                         {/* Project Title */}
-                        <h1 className="text-6xl md:text-[7vw] font-bold leading-[0.85] tracking-tighter uppercase m-0">
+                        <h1 className="text-[11vw] md:text-[7vw] font-bold leading-[0.85] tracking-tighter uppercase m-0">
                             {activeProject.title}
                         </h1>
                     </div>
 
-                    {/* View Button */}
-                    <div className="pointer-events-auto cursor-pointer pb-2 flex items-center gap-3 group">
-                        <span className="text-[11px] uppercase tracking-[0.2em] font-bold group-hover:opacity-50 transition-opacity">View</span>
-                        <div className="w-8 h-8 rounded-full border border-white flex items-center justify-center transition-all group-hover:bg-white group-hover:text-black">
-                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                <path d="M1 5H9M9 5L5 1M9 5L5 9" stroke="currentColor" strokeWidth="1.2" />
-                            </svg>
+                    {/* VIEW Badge — oval pill (like reference image) */}
+                    <Link href="/work" className="pointer-events-auto mb-2">
+                        <div className="border-2 border-white rounded-full px-5 py-2 md:px-8 md:py-3 flex items-center justify-center group hover:bg-white hover:text-black transition-all duration-300">
+                            <span className="text-[12px] md:text-[14px] uppercase tracking-[0.2em] font-bold -rotate-12 inline-block">VIEW</span>
                         </div>
-                    </div>
+                    </Link>
                 </div>
             </div>
 
