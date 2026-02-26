@@ -83,15 +83,30 @@ export default function CtaSection() {
     const handleMouseLeave = () => {
         gsap.killTweensOf(cardRefs.current)
 
-        gsap.to(cardRefs.current.filter(Boolean), {
-            x: (i: number) => window.innerWidth * 0.85 + i * 30,
-            y: (i: number) => -80 + i * 25,
-            rotation: (i: number) => CARDS[i]?.rot + 18 ?? 18,
-            opacity: 0,
-            duration: 0.62,
-            stagger: 0.04,
-            ease: 'power3.in',
-            overwrite: true,
+        CARDS.forEach((card, i) => {
+            const el = cardRefs.current[i]
+            if (!el) return
+
+            const W = window.innerWidth
+            const H = window.innerHeight
+
+            // Scatter back to their incoming directions, but slowly
+            const endX = card.from === 'left' ? -W * 0.8
+                : card.from === 'right' ? W * 0.8
+                    : (i % 2 === 0 ? -W * 0.8 : W * 0.8)
+
+            const endY = card.from === 'bottom' ? H * 0.8
+                : (i % 2 === 0 ? -H * 0.5 : H * 0.5)
+
+            gsap.to(el, {
+                x: endX,
+                y: endY,
+                rotation: card.rot * 2.5,
+                opacity: 0,
+                duration: 1.8,   // Slow scatter
+                ease: 'power2.out',
+                overwrite: true,
+            })
         })
     }
 
@@ -100,14 +115,14 @@ export default function CtaSection() {
 
             {/* ── CTA Copy — top right ──────────────────────────────── */}
             <CtaCopy>
-                <HeadlineStack>
+                <HeadlineStack
+                    onMouseEnter={handleMouseEnter}
+                    onMouseLeave={handleMouseLeave}
+                    className="cursor-pointer"
+                >
                     <span className="line">START</span>
                     <span className="line">YOUR PROJECT</span>
-                    <NowButton
-                        href="/contact"
-                        onMouseEnter={handleMouseEnter}
-                        onMouseLeave={handleMouseLeave}
-                    >
+                    <NowButton href="/contact">
                         NOW
                     </NowButton>
                 </HeadlineStack>

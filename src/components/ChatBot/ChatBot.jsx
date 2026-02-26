@@ -5,7 +5,6 @@ import gsap from 'gsap';
 
 export default function ChatBot() {
     const [isOpen, setIsOpen] = useState(false);
-    const [isVisible, setIsVisible] = useState(false);
     const [messages, setMessages] = useState([
         { role: 'assistant', content: 'Hi! I\'m your Webnexis assistant. I can help you book a Google Meet with our team. What can I help you with today?' }
     ]);
@@ -14,20 +13,6 @@ export default function ChatBot() {
 
     const panelRef = useRef(null);
     const chatEndRef = useRef(null);
-
-    // Wait for preloader to finish
-    useEffect(() => {
-        const handlePreloader = () => setIsVisible(true);
-        window.addEventListener('preloaderComplete', handlePreloader);
-
-        // Fallback timer (preloader takes ~3.6s total)
-        const fallbackTimer = setTimeout(() => setIsVisible(true), 4000);
-
-        return () => {
-            window.removeEventListener('preloaderComplete', handlePreloader);
-            clearTimeout(fallbackTimer);
-        };
-    }, []);
 
     // Auto-scroll to bottom
     useEffect(() => {
@@ -94,8 +79,6 @@ export default function ChatBot() {
             setIsTyping(false);
         }
     };
-
-    if (!isVisible) return null;
 
     return (
         <div className="fixed bottom-6 right-6 z-[9999] flex flex-col items-end">

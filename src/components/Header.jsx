@@ -46,15 +46,36 @@ export default function Header() {
     // Close menu on route change
     useEffect(() => { setMenuOpen(false); }, [pathname]);
 
+    const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+        const handleScroll = () => {
+            if (window.scrollY >= window.innerHeight - 80) {
+                setIsScrolledPastHero(true);
+            } else {
+                setIsScrolledPastHero(false);
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const isHeroSection = mounted && pathname === '/' && !isScrolledPastHero;
+    const navTextColor = isHeroSection ? 'text-black' : 'text-white';
+
     const displayIN = timeIN || '10:30 PM';
     const displayUS = timeUS || '06:00 AM';
 
     return (
         <>
-            <header className="fixed top-0 left-0 w-full px-6 md:px-12 py-6 md:py-8 z-50 pointer-events-none uppercase font-bold tracking-[0.15em] text-[11px] md:text-[12px] flex justify-between items-start">
+            <header className={`fixed top-0 left-0 w-full px-6 md:px-12 py-6 md:py-8 z-50 pointer-events-none uppercase font-bold tracking-[0.15em] text-[11px] md:text-[12px] flex justify-between items-start transition-colors duration-300 ${navTextColor}`}>
 
                 {/* Left: Time + Logo (desktop) / Logo only (mobile) */}
-                <div className="flex pointer-events-auto mix-blend-difference text-white">
+                <div className="flex pointer-events-auto">
                     {/* Time — desktop only */}
                     <div className="hidden md:flex w-40 flex-col gap-1 items-start">
                         <div className="flex items-center gap-3">
@@ -74,7 +95,7 @@ export default function Header() {
                 </div>
 
                 {/* Desktop nav */}
-                <nav className="hidden md:flex gap-10 pointer-events-auto mix-blend-difference text-white">
+                <nav className="hidden md:flex gap-10 pointer-events-auto">
                     {NAV_LINKS.map(({ href, label }) => (
                         <Link key={href} href={href} className="hover:opacity-50 transition-opacity">
                             {label}
@@ -85,7 +106,7 @@ export default function Header() {
                 {/* Mobile MENU button */}
                 <button
                     onClick={() => setMenuOpen(true)}
-                    className="md:hidden pointer-events-auto mix-blend-difference text-white text-[11px] font-bold tracking-[0.2em] uppercase"
+                    className="md:hidden pointer-events-auto text-[11px] font-bold tracking-[0.2em] uppercase"
                     aria-label="Open menu"
                 >
                     MENU
